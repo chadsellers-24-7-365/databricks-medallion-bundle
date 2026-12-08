@@ -81,4 +81,4 @@ Until `DATABRICKS_HOST` is set, the workspace jobs are skipped and CI runs lint 
 
 ## License
 
-[MIT](LICENSE) · Built by [Chad Sellers](https://chadsellers-ai.pages.dev/)
+[MIT](LICENSE) · Built by [Chad Sellers](https://chadsellers.ai/)
