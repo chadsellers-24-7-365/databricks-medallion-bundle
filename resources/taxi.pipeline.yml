@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    taxi_pipeline:
+      name: taxi_medallion
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      # root_path is added to sys.path, so transformations can import taxi_transforms.
+      root_path: ../src/taxi_pipeline
+      libraries:
+        - glob:
+            include: ../src/taxi_pipeline/transformations/**
+      configuration:
+        source_table: ${var.source_table}

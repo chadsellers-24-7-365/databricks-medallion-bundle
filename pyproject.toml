@@ -1,0 +1,29 @@
+[project]
+name = "taxi-medallion"
+version = "0.1.0"
+description = "Databricks Asset Bundle: bronze/silver/gold pipeline on Unity Catalog"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pyspark==4.0.1",
+    "pytest==8.4.2",
+    "ruff==0.13.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/taxi_pipeline"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# `spark` is provided by the pipeline runtime.
+builtins = ["spark"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["taxi_transforms"]

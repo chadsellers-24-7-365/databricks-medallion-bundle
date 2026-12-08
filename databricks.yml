@@ -1,0 +1,43 @@
+# Databricks Asset Bundle: a bronze/silver/gold pipeline on Unity Catalog.
+# Docs: https://docs.databricks.com/dev-tools/bundles/
+
+bundle:
+  name: taxi_medallion
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the pipeline tables.
+  schema:
+    description: Schema that holds the pipeline tables.
+  source_table:
+    description: Fully qualified source table read by the bronze layer.
+    default: samples.nyctaxi.trips
+  notification_email:
+    description: Address that receives job failure alerts.
+  prod_service_principal:
+    description: Application ID of the service principal that runs production.
+    default: ""
+
+targets:
+  # Personal sandbox: resources are prefixed with your name and schedules are paused.
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: dev
+      schema: taxi_${workspace.current_user.short_name}
+      notification_email: ${workspace.current_user.userName}
+
+  # Shared production: deployed by CI and run as a service principal.
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: prod
+      schema: taxi
+    run_as:
+      service_principal_name: ${var.prod_service_principal}
